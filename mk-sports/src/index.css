@@ -12,67 +12,160 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #06080f;
 }
 
 body {
   font-family: "Inter", sans-serif;
-  background-color: #0A0A0A;
-  color: #FFFFFF;
+  background-color: #06080f;
+  color: #ffffff;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Premium Custom Scrollbar */
+/* Premium Sports Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A0A0A;
+  background: #06080f;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #FF6B1A, #D4AF37);
-  border-radius: 10px;
+  background: linear-gradient(180deg, #ff6b1a 0%, #00d4ff 55%, #22ff88 100%);
+  border-radius: 9999px;
 }
 
-/* Text Gradient Utility */
+/* Text Gradients */
 .text-gradient {
-  background: linear-gradient(135deg, #FF6B1A 0%, #D4AF37 100%);
+  background: linear-gradient(135deg, #ff6b1a 0%, #f4d03f 55%, #ff8c42 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Card Hover Effect */
+.text-gradient-electric {
+  background: linear-gradient(135deg, #00d4ff 0%, #22ff88 55%, #ff6b1a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphism Sports Surface */
+.glass-card {
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.78) 0%, rgba(9, 13, 24, 0.88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Animated Gradient Border Card */
+.animated-border {
+  position: relative;
+  border-radius: 0.75rem;
+}
+
+.animated-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(130deg, rgba(255, 107, 26, 0.55), rgba(0, 212, 255, 0.45), rgba(34, 255, 136, 0.4), rgba(212, 175, 55, 0.5));
+  background-size: 250% 250%;
+  opacity: 0.25;
+  transition: opacity 0.4s ease;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.animated-border:hover::before {
+  opacity: 0.95;
+  animation: gradientX 4s ease infinite;
+}
+
+/* Card Hover Lift */
 .card-hover {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  will-change: transform;
 }
 
 .card-hover:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(255, 107, 26, 0.15);
+  transform: translateY(-6px);
+  box-shadow: 0 22px 45px -12px rgba(255, 107, 26, 0.22), 0 0 25px -10px rgba(0, 212, 255, 0.22);
 }
 
-/* Button Shine Animation */
+/* Button Shine & Glow */
 .btn-shine {
   position: relative;
   overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, background-color 0.25s ease;
 }
 
 .btn-shine::before {
   content: "";
   position: absolute;
   top: 0;
-  left: -100%;
+  left: -110%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg,
-      transparent,
-      rgba(255, 255, 255, 0.3),
-      transparent);
-  transition: left 0.6s;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-shine:hover {
+  box-shadow: 0 10px 28px -6px rgba(255, 107, 26, 0.55);
 }
 
 .btn-shine:hover::before {
-  left: 100%;
+  left: 110%;
+}
+
+/* Subtle Stadium Architectural Grid */
+.stadium-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Floating Particle Keyframes (GPU composited) */
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(14px, -28px, 0) scale(1.25);
+    opacity: 0.85;
+  }
+}
+
+.particle-dot {
+  animation: particleFloat var(--duration, 9s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Respect Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card-hover:hover {
+    transform: none;
+  }
 }

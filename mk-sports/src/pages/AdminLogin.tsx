@@ -7,9 +7,7 @@ export default function AdminLogin() {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  // ⚠️ IMPORTANT: Unga admin password-ah ippodi maathunga
-  // Production-la Supabase authentication use pannanum
-  const ADMIN_PASSWORD = "mksports2026";
+  const ADMIN_PASSWORD = 'mksports2026';
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,41 +20,44 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-brand-black px-4 pt-20">
+    <div className="min-h-screen flex items-center justify-center px-4 pt-20">
       <div className="max-w-md w-full">
-        <div className="bg-brand-dark border border-white/10 p-10 rounded-lg text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-brand-orange/10 rounded-full mb-6">
+        <div className="glass-card animated-border p-10 rounded-xl text-center">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-brand-orange/15 border border-brand-orange/30 rounded-2xl mb-6">
             <Lock className="w-8 h-8 text-brand-orange" />
           </div>
           <div className="flex items-center justify-center gap-2 mb-2">
             <Trophy className="w-6 h-6 text-brand-orange" />
-            <h1 className="font-display text-2xl text-white">ADMIN PANEL</h1>
+            <h1 className="font-display text-3xl text-white">ADMIN PANEL</h1>
           </div>
           <p className="text-gray-400 text-sm mb-8">MK Sports and Organisations</p>
 
           {error && (
-            <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-3 rounded mb-6 text-sm">
+            <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-3 rounded-lg mb-6 text-sm">
               {error}
             </div>
           )}
 
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
-              <label className="block text-xs text-gray-400 uppercase tracking-wider mb-2 text-left">
+              <label className="block text-xs text-gray-300 uppercase tracking-wider mb-2 text-left">
                 Admin Password
               </label>
               <input
                 type="password"
                 required
                 value={password}
-                onChange={(e) => { setPassword(e.target.value); setError(''); }}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setError('');
+                }}
                 placeholder="Enter admin password"
-                className="w-full bg-brand-black border border-white/10 text-white px-4 py-3 rounded focus:border-brand-orange focus:outline-none transition-colors"
+                className="w-full bg-brand-black/70 border border-white/15 text-white px-4 py-3 rounded-lg focus:border-brand-blue focus:ring-1 focus:ring-brand-blue/40 focus:outline-none transition-all"
               />
             </div>
             <button
               type="submit"
-              className="btn-shine w-full bg-brand-orange hover:bg-brand-orange-dark text-white py-3.5 rounded-sm font-bold text-sm uppercase tracking-wider transition-all"
+              className="btn-shine w-full bg-gradient-to-r from-brand-orange to-brand-orange-dark text-white py-3.5 rounded-lg font-bold text-sm uppercase tracking-wider transition-all"
             >
               Login to Dashboard
             </button>
@@ -64,7 +65,8 @@ export default function AdminLogin() {
 
           <p className="text-xs text-gray-500 mt-6">
             Default password: <span className="text-brand-gold">mksports2026</span>
-            <br />Change it in AdminLogin.tsx file
+            <br />
+            Change it in AdminLogin.tsx file
           </p>
         </div>
       </div>
